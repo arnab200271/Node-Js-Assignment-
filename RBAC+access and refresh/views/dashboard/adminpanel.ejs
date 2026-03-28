@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../Layout/head') %>
+
+  
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f1f5f9;
+    }
+
+    .main {
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background: linear-gradient(180deg, #6d28d9, #9333ea);
+      color: #fff;
+      position: fixed;
+      padding: 20px;
+    }
+
+    .sidebar h4 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+    }
+
+    /* PROFILE */
+    .profile {
+      text-align: left;
+      margin: 30px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      right: 30px;
+    }
+
+    .profile img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+    }
+
+    .profile h6 {
+      margin-top: 10px;
+    }
+
+    /* MENU */
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(5px);
+    }
+
+    /* CONTENT */
+    .content {
+      margin-left: 260px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    .card-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f3f4f6;
+    }
+
+    .table img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    td {
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* BUTTONS */
+    .btn-edit {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: white;
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+    }
+
+    .btn-edit:hover,
+    .btn-delete:hover {
+      opacity: 0.8;
+    }
+    /* TYPEWRITER TEXT */
+.typewriter-text {
+  background: linear-gradient(90deg, #6d28d9, #9333ea, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* BLINKING CURSOR */
+.cursor {
+  display: inline-block;
+  margin-left: 5px;
+  color: #6d28d9;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+  </style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+<h4 class="dashboard-title text-center">
+     <i class="bi bi-speedometer2"></i> Dashboard
+        </h4>
+    
+
+    <div class="profile">
+      <img src="<%= user?.image ? user.image : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmDHYrxaPcvkK7TA6Sjd6bghDO7tTq4u7KZQ&s' %>">
+      <h6><%= user?.name %></h6>
+      <small><%= user?.role %></small>
+    </div>
+
+    <div class="menu">
+      <a href="/admin/dashboard">
+        <i class="bi bi-house"></i> Dashboard
+      </a>
+
+      <a href="#" data-bs-toggle="modal"
+      data-bs-target="#productModal">
+        <i class="bi bi-plus-circle"></i> Post Product
+      </a>
+
+      <a href="/workers">
+        <i class="bi bi-people"></i> All Worker
+      </a>
+
+      <a href="/api/v1/logout">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </a>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+  <h3 class="fw-bold mb-4">
+  <span class="typewriter-text"></span>
+  <span class="cursor">|</span>
+</h3>
+
+    <div class="card-box">
+
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Created By</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if(product && product.length > 0){ %>
+
+            <% product.forEach(item => { %>
+              <tr>
+
+                <td>
+                  <img src="<%= item.image %>">
+                </td>
+
+                <td><%= item.title %></td>
+
+                <td>
+                  <%= item.description ? item.description.substring(0,40) : '' %>...
+                </td>
+
+                <td>₹ <%= item.price %></td>
+
+                <td>
+                  <%= item.createdBy?.name || "N/A" %><br>
+                  <small><%= item.createdBy?.role %></small>
+                </td>
+
+                <td>
+                  <a href="/edit/<%= item._id %>">
+                    <button class="btn-edit">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                  </a>
+
+                  <button onclick="deleteProduct('<%= item._id %>')" class="btn-delete">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+
+              </tr>
+            <% }) %>
+
+          <% } else { %>
+
+            <tr>
+              <td colspan="6">No Product Found</td>
+            </tr>
+
+          <% } %>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- DELETE -->
+<script>
+function deleteProduct(id){
+  Swal.fire({
+    title: "Delete product?",
+    icon: "warning",
+    showCancelButton: true
+  }).then((result)=>{
+    if(result.isConfirmed){
+      window.location.href = "/delete/" + id;
+    }
+  })
+}
+</script>
+<%- include('emppostmodal') %>
+<% if(success){ %>
+
+<script>
+
+Swal.fire({
+toast:true,
+position:"top-end",
+icon:"success",
+title:"Product update successfully",
+showConfirmButton:false,
+timer:2000
+})
+
+/* URL clean */
+window.history.replaceState({}, document.title, "/admin/dashboard")
+
+</script>
+
+<% } %>
+
+
+<% if(error){ %>
+
+<script>
+
+Swal.fire({
+icon:"error",
+title:"Product  update failed",
+text:"Something went wrong",
+})
+
+window.history.replaceState({}, document.title, "/admin/dashboard")
+
+</script>
+
+<% } %>
+<script>
+const texts = [
+  "Admin Dashboard",
+  "Manage Your Products Efficiently",
+  "Control Inventory & Operations",
+  "Track Users & Performance",
+  "Welcome Back, Admin 👑"
+];
+
+let index = 0;
+let charIndex = 0;
+let currentText = "";
+let isDeleting = false;
+
+const speed = 80;
+const eraseSpeed = 40;
+const delayBetween = 1500;
+
+function typeEffect() {
+  const element = document.querySelector(".typewriter-text");
+
+  currentText = texts[index];
+
+  if (!isDeleting) {
+    element.textContent = currentText.substring(0, charIndex++);
+  } else {
+    element.textContent = currentText.substring(0, charIndex--);
+  }
+
+  if (!isDeleting && charIndex === currentText.length) {
+    isDeleting = true;
+    setTimeout(typeEffect, delayBetween);
+  } 
+  else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    index = (index + 1) % texts.length;
+    setTimeout(typeEffect, 300);
+  } 
+  else {
+    setTimeout(typeEffect, isDeleting ? eraseSpeed : speed);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", typeEffect);
+</script>
+</body>
+</html>

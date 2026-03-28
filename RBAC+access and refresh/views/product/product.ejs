@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <% include('../Layout/head') %>
+</head>
+<body class="home-body">
+    <div class="container mt-5 slider-wrapper">
+
+  <!-- ROW 1 -->
+  <div class="slider-container">
+    <div class="slider-track left">
+      <% product.concat(product).forEach(item => { %>
+      <div class="product-card">
+        <img src="<%= item.image %>">
+        <h6><%= item.title %></h6>
+        <p><%= item.description %></p>
+        <h5>₹ <%= item.price %></h5>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="slider-container mt-4">
+    <div class="slider-track right">
+      <% product.concat(product).forEach(item => { %>
+      <div class="product-card">
+        <img src="<%= item.image %>">
+        <h6><%= item.title %></h6>
+        <p><%= item.description %></p>
+        <h5>₹ <%= item.price %></h5>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- ROW 3 -->
+  <div class="slider-container mt-4">
+    <div class="slider-track left slow">
+      <% product.concat(product).forEach(item => { %>
+      <div class="product-card">
+        <img src="<%= item.image %>">
+        <h6><%= item.title %></h6>
+        <p><%= item.description %></p>
+        <h5>₹ <%= item.price %></h5>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

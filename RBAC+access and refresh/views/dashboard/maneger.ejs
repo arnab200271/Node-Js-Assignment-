@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('../Layout/head') %>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+      <div class="sidebar manager-sidebar d-flex flex-column">
+        <h4 class="dashboard-title text-center">
+     <i class="bi bi-speedometer2"></i> Dashboard
+        </h4>
+
+        <!-- Profile -->
+        <div class="profile-box text-center">
+          <img src="<%= user.image%>" class="profile-img" />
+
+          <h6 class="mt-3 mb-0 fw-bold text-light"><%= user.name %></h6>
+
+          <small class="text-light"><%= user.email%></small>
+
+          <div class="role-badge mt-2"><%= user.role%></div>
+        </div>
+
+        <!-- Menu -->
+        <ul class="menu list-unstyled flex-grow-1">
+          <li>
+            <a 
+href="#"
+data-bs-toggle="modal"
+data-bs-target="#productModal">
+
+<i class="bi bi-plus-circle"></i>
+Post Product
+
+</a>
+          </li>
+
+          <li>
+            <a href="#">
+              <i class="bi bi-headset"></i>
+              <span>Contact Admin</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Logout -->
+        <div class="logout-box text-center">
+          <a href="/api/v1/logout" class="btn btn-light text-center ">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="text-dark fw-bold ">Logout</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+      <h4 class="mb-4 fw-bold">
+  <span class="typewriter" id="typeText"></span>
+</h4>
+
+        <div class="table-responsive">
+       <table class="table manager-table">
+
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Price</th>
+      <th>Created By</th>
+      <th>Role</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+  <% if(employeeProduct && employeeProduct.length > 0){ %>
+
+    <% employeeProduct.forEach((item)=>{ %>
+
+    <tr>
+
+      <td>
+        <img src="<%= item.image %>" class="table-img">
+      </td>
+
+      <td><strong><%= item.title %></strong></td>
+
+      <td><%= item.description %></td>
+
+      <td><span class="text-success fw-bold">₹ <%= item.price %></span></td>
+
+      <td>
+        <small class="text-muted">
+          <%= item.createdBy?.name || "Unknown" %>
+        </small>
+      </td>
+
+      <td>
+        <span class="role-badge">
+          <%= item.createdBy?.role || "Unknown" %>
+        </span>
+      </td>
+
+      <td>
+
+   <a
+  class="btn btn-sm update-btn"
+  href="/edit/<%= item._id %>">
+ <i class="bi bi-pencil-square"></i>  Update
+</a>
+
+        <% if(user.role==='manager'){ %>
+            <button class="btn action-btn delete-btn" onclick="showDenied()" title="Only admin allowed">
+          <i class="bi bi-trash"></i> Delete
+        </button>
+        <%} %>
+        
+      </td>
+
+    </tr>
+
+    <% }) %>
+
+  <% } else { %>
+
+    <tr>
+      <td colspan="7" class="text-center py-4">No Employee Products</td>
+    </tr>
+
+  <% } %>
+
+  </tbody>
+</table>
+        </div>
+      </div>
+    </div>
+    <%- include('emppostmodal') %>
+
+    <script>
+const texts = [
+  "Manager Dashboard",
+  "Manage Products Here",
+  "Track Employee Products",
+  "Update & Control Inventory",
+  "Welcome Manager "
+];
+
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+
+function type() {
+  if (count === texts.length) {
+    count = 0;
+  }
+
+  currentText = texts[count];
+  letter = currentText.slice(0, ++index);
+
+  document.getElementById("typeText").textContent = letter;
+
+  if (letter.length === currentText.length) {
+    setTimeout(() => {
+      erase();
+    }, 1200);
+  } else {
+    setTimeout(type, 80);
+  }
+}
+
+function erase() {
+  letter = currentText.slice(0, --index);
+  document.getElementById("typeText").textContent = letter;
+
+  if (letter.length === 0) {
+    count++;
+    setTimeout(type, 300);
+  } else {
+    setTimeout(erase, 40);
+  }
+}
+
+type();
+</script>
+<script>
+function showDenied(){
+  Swal.fire({
+    icon:"error",
+    title:"Access Denied",
+    text:"You are not authorized to perform this action",
+    confirmButtonColor:"#d33"
+  })
+}
+</script>
+<% if(success){ %>
+
+<script>
+
+Swal.fire({
+toast:true,
+position:"top-end",
+icon:"success",
+title:"Product update successfully",
+showConfirmButton:false,
+timer:2000
+})
+
+/* URL clean */
+window.history.replaceState({}, document.title, "/manager")
+
+</script>
+
+<% } %>
+
+
+<% if(error){ %>
+
+<script>
+
+Swal.fire({
+icon:"error",
+title:"Product  update failed",
+text:"Something went wrong",
+})
+
+window.history.replaceState({}, document.title, "/manager")
+
+</script>
+
+<% } %>
+  </body>
+</html>

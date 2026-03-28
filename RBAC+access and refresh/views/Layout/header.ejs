@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
+  <div class="container">
+    <!-- Menu Button -->
+    <button
+      class="btn menu-btn me-3"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#sidebar"
+    >
+      <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="bi bi-bag-fill me-1"></i> ShopZone
+    </a>
+
+    <!-- Search Bar -->
+    <form class="d-flex search-box mx-4 flex-grow-1">
+      <input
+        class="form-control search-input"
+        type="search"
+        placeholder="Search products..."
+      />
+
+      <button class="btn search-btn">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+
+    <!-- Right Icons -->
+    <div class="d-flex align-items-center gap-3">
+      <a href="#" class="nav-icon">
+        <i class="bi bi-cart3"></i>
+      </a>
+          <% if(!user){%>
+            <a href="/login/view" class="btn login-btn"> <i class="bi bi-person"></i> Login </a>
+          <%}else{ %>
+               <a
+class="btn btn-dark"
+href="#"
+
+    Profile
+
+        <% } %>
+     
+    </div>
+  </div>
+</nav>
+
+<div
+  class="offcanvas offcanvas-start custom-sidebar"
+  tabindex="-1"
+  id="sidebar"
+>
+  <div class="offcanvas-header">
+    <h5 class="fw-bold">Menu</h5>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    
+    <ul class="list-unstyled menu-links">
+      <li>
+<a data-bs-toggle="offcanvas" href="#ordersSidebar">
+<i class="bi bi-box"></i> My Order
+</a>
+      </li>
+
+      <li>
+        <a href="#"><i class="bi bi-cart-fill"></i> Cart</a>
+      </li>
+
+      <li>
+        <a href="#"><i class="bi bi-gear-fill"></i> Settings</a>
+      </li>
+
+      <li>
+        <a href="#"><i class="bi bi-question-circle-fill"></i> Help</a>
+      </li>
+    </ul>
+  </div>
+</div>
+<!-- Orders Offcanvas -->
+<%- include('order') %>

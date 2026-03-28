@@ -1,0 +1,12 @@
+const express = require('express')
+const router = express.Router()
+const productcontroller = require('../controller/productcontroller')
+router.post("/product/create",productcontroller.createproduct)
+router.get("/product",productcontroller.getProuct)
+router.get("/editproduct/:id",productcontroller.editProduct)
+router.put("/update/:id",productcontroller.updateProduct)
+router.get("/filter",productcontroller.filterProduct)
+router.get("/filterprice/:minprice/:maxprice",productcontroller.filterprodPrice)
+router.patch("/movetrash/:id",productcontroller.movetoTrash)
+router.get("/gettrash",productcontroller.getTrashProducts)
+module.exports = router

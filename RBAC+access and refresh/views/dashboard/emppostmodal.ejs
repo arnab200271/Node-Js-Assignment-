@@ -1,0 +1,93 @@
+<div class="modal fade" id="productModal" tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content product-modal">
+
+<!-- Header -->
+<div class="modal-header">
+
+<h5 class="modal-title">
+<i class="bi bi-plus-circle"></i> Post Product
+</h5>
+
+<button class="btn-close" data-bs-dismiss="modal"></button>
+
+</div>
+
+<!-- Body -->
+<div class="modal-body">
+
+<form action="/create/product" method="post" enctype="multipart/form-data">
+
+<!-- Title -->
+<div class="mb-3">
+
+<label class="form-label">Title</label>
+
+<input 
+type="text"
+name="title"
+class="form-control"
+placeholder="Enter product title"
+required>
+
+</div>
+
+<!-- Description -->
+<div class="mb-3">
+
+<label class="form-label">Description</label>
+
+<textarea
+name="description"
+class="form-control"
+rows="3"
+placeholder="Product description"
+required></textarea>
+
+</div>
+
+<!-- Price -->
+<div class="mb-3">
+
+<label class="form-label">Price</label>
+
+<input
+type="number"
+name="price"
+class="form-control"
+placeholder="Enter price"
+required>
+
+</div>
+
+<!-- Image -->
+<div class="mb-3">
+
+<label class="form-label">Product Image</label>
+
+<input
+type="file"
+name="image"
+class="form-control">
+
+</div>
+
+<!-- Button -->
+<button class="btn btn-warning w-100">
+
+<i class="bi bi-upload"></i>
+Post Product
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

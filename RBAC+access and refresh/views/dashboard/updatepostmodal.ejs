@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../Layout/head')%>
+</head>
+
+<body class="update-body">
+
+<div class="update-card row g-0">
+
+  <!-- LEFT IMAGE -->
+  <div class="col-md-5 preview-box">
+    <img id="previewImg" src="<%= product.image %>">
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="col-md-7 form-section">
+
+    <h3 class="mb-4 fw-bold">
+      <i class="fa-solid fa-pen-to-square"></i> Update Product
+    </h3>
+
+    <form method="POST" action="/update/<%= product._id %>" enctype="multipart/form-data">
+
+      <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" value="<%= product.title %>">
+      </div>
+
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control" rows="3"><%= product.description %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label>Price</label>
+        <input type="number" name="price" class="form-control" value="<%= product.price %>">
+      </div>
+
+      <div class="mb-3">
+        <label>Change Image</label>
+        <input type="file" name="image" id="imageInput" class="form-control">
+      </div>
+
+      <button class="btn btn-update">
+        <i class="fa-solid fa-circle-check"></i> Update Product
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("previewImg");
+
+imageInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+  }
+});
+</script>
+
+
+
+
+</body>
+</html>
